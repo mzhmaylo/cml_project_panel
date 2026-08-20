@@ -1,0 +1,127 @@
+[
+  {
+    "id": 20,
+    "name": "Автоматизация мониторинга вычислительных мощностей",
+    "customer": { "name": "ПАО «НефтеХимПром»", "logo": "assets/logo-customer-2.svg" },
+    "contractor": { "name": "ГК «Инжиниринг»", "logo": "assets/logo-org.svg" },
+    "department": "Отдел разработки информационных систем",
+    "dateStart": "2025-03-01",
+    "dateEnd": "2025-12-01",
+    "cost": 4200000,
+    "progress": 40,
+    "coverImage": "data/projects/20/cover.svg",
+    "description": "Разработка системы сбора и визуализации показателей загрузки вычислительных кластеров предприятия в реальном времени.",
+    "images": [],
+    "tasks": [
+      { "name": "Проектирование архитектуры сбора метрик", "done": true },
+      { "name": "Разработка модуля агрегации данных", "done": false },
+      { "name": "Интеграция с системой мониторинга", "done": false }
+    ],
+    "employees": []
+  },
+  {
+    "id": 5,
+    "name": "Прочностные расчёты ледостойкой платформы для газового месторождения",
+    "customer": { "name": "ООО «Газпром нефть шельф»", "logo": "assets/logo-customer-3.svg" },
+    "contractor": { "name": "ГК «Инжиниринг»", "logo": "assets/logo-org.svg" },
+    "department": "Отдел прочностных расчётов",
+    "dateStart": "2024-02-01",
+    "dateEnd": "2025-02-01",
+    "cost": 15600000,
+    "progress": 100,
+    "coverImage": "data/projects/5/cover.svg",
+    "description": "Комплексные прочностные и гидродинамические расчёты ледостойкой платформы для обустройства морского месторождения в условиях Арктики.",
+    "images": [
+      "data/projects/5/img1.svg",
+      "data/projects/5/img2.svg",
+      "data/projects/5/img3.svg"
+    ],
+    "tasks": [
+      { "name": "Построение расчётной CAE-модели платформы", "done": true },
+      { "name": "Расчёт ледовых нагрузок", "done": true },
+      { "name": "Итоговый отчёт и рекомендации", "done": true }
+    ],
+    "employees": [
+      { "name": "Соколов Пётр Андреевич", "position": "Ведущий инженер-расчётчик" },
+      { "name": "Гаврилова Мария Сергеевна", "position": "Инженер-конструктор" }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Разработка цифрового двойника производственной линии сборки",
+    "customer": { "name": "ГК «Росатом»", "logo": "assets/logo-customer-1.svg" },
+    "contractor": { "name": "ГК «Инжиниринг»", "logo": "assets/logo-org.svg" },
+    "department": "Отдел разработки информационных систем",
+    "dateStart": "2024-01-01",
+    "dateEnd": "2025-01-01",
+    "cost": 10000000,
+    "progress": 95,
+    "statusLabel": { "text": "Риск срыва сроков", "color": "red" },
+    "coverImage": "data/projects/30/cover.svg",
+    "description": "Сайт риабтектст поможет дизайнеру, верстальщику, вебмастеру сгенерировать несколько абзацев более менее осмысленного текста рыбы на русском языке, а начинающему оратору отточить навык публичных выступлений в домашних условиях.",
+    "images": [
+      "data/projects/30/img1.svg",
+      "data/projects/30/img2.svg",
+      "data/projects/30/img3.svg",
+      "data/projects/30/img4.svg",
+      "data/projects/30/img5.svg",
+      "data/projects/30/img6.svg",
+      "data/projects/30/img7.svg"
+    ],
+    "tasks": [
+      { "name": "Сбор требований и анализ производственной линии", "done": false },
+      { "name": "Разработка 3D-модели оборудования", "done": true },
+      { "name": "Интеграция с ПЛК и датчиками", "done": true }
+    ],
+    "employees": [
+      { "name": "Иванов Иван Иванович", "position": "Руководитель проекта" },
+      { "name": "Петрова Анна Викторовна", "position": "Инженер-программист" },
+      { "name": "Сидоров Алексей Николаевич", "position": "3D-моделлер" }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Испытания опытного образца беспилотного авиационного комплекса «Снегирь»",
+    "customer": { "name": "Минпромторг России", "logo": "assets/logo-customer-4.svg" },
+    "contractor": { "name": "ГК «Инжиниринг»", "logo": "assets/logo-org.svg" },
+    "department": "Отдел лётных испытаний",
+    "dateStart": "2025-05-01",
+    "dateEnd": "2026-05-01",
+    "progress": 60,
+    "coverImage": "data/projects/15/cover.svg",
+    "description": "Комплекс лётных и наземных испытаний семейства электрических беспилотных воздушных судов.",
+    "images": [
+      "data/projects/15/img1.svg",
+      "data/projects/15/img2.svg"
+    ],
+    "tasks": [
+      { "name": "Наземные отработки систем", "done": true },
+      { "name": "Первый испытательный полёт", "done": true },
+      { "name": "Полный цикл лётных испытаний", "done": false }
+    ],
+    "employees": []
+  },
+  {
+    "id": 10,
+    "name": "Прочностной расчёт корпуса реакторной установки",
+    "customer": { "name": "ГК «Росатом»", "logo": "assets/logo-customer-1.svg" },
+    "contractor": { "name": "ГК «Инжиниринг»", "logo": "assets/logo-org.svg" },
+    "department": "Отдел прочностных расчётов",
+    "dateStart": "2023-06-01",
+    "dateEnd": "2024-06-01",
+    "cost": 8300000,
+    "progress": 100,
+    "coverImage": "data/projects/10/cover.svg",
+    "description": "Верификационные прочностные расчёты корпуса реакторной установки на статические и динамические нагрузки.",
+    "images": [
+      "data/projects/10/img1.svg"
+    ],
+    "tasks": [
+      { "name": "Расчёт на прочность при нормальных условиях эксплуатации", "done": true },
+      { "name": "Расчёт на сейсмические воздействия", "done": true }
+    ],
+    "employees": [
+      { "name": "Кузнецов Дмитрий Олегович", "position": "Ведущий инженер-расчётчик" }
+    ]
+  }
+]
