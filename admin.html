@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Панель проектов — редактор данных</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+<header class="header">
+  <div class="header__left">
+    <span class="header__org-name">Редактор данных панели проектов</span>
+  </div>
+  <div class="header__right">
+    <a href="index.html" class="admin-link-back">← К панели</a>
+  </div>
+</header>
+
+<main class="admin-main">
+
+  <section class="admin-intro" id="admin-intro">
+    <h1>Локальный редактор</h1>
+    <p>
+      Эта страница работает полностью в браузере, ничего никуда не отправляет и не публикует.
+      Она читает и пишет файлы <code>data/projects.json</code>, <code>data/load.json</code>,
+      <code>data/config.json</code> и картинки прямо в папке репозитория на этом компьютере.
+      Дальше изменения нужно закоммитить и запушить самостоятельно (как обычно, через git) —
+      редактор публикацией не занимается.
+    </p>
+    <p id="admin-support-warning" class="admin-warning" hidden>
+      Ваш браузер не поддерживает выбор папки (File System Access API — есть в Chrome/Edge, нет в Firefox/Safari).
+      Редактирование недоступно.
+    </p>
+    <button class="btn btn--primary" id="pick-folder-btn" type="button">Открыть папку репозитория…</button>
+    <span class="admin-folder-name" id="admin-folder-name"></span>
+  </section>
+
+  <div id="admin-editor" hidden>
+
+    <section class="admin-panel">
+      <h2>Общие настройки</h2>
+      <div class="form-row">
+        <label>Название организации <input type="text" id="cfg-org-name"></label>
+        <label>Логотип организации <input type="file" id="cfg-org-logo" accept="image/*"></label>
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Загрузка по неделям (10 точек на график)</h2>
+      <div class="load-editors">
+        <div>
+          <h3>Ресурсы (вычислительные мощности)</h3>
+          <table class="admin-table" id="load-compute-table"><tbody></tbody></table>
+        </div>
+        <div>
+          <h3>Сотрудники</h3>
+          <table class="admin-table" id="load-employees-table"><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-panel admin-projects">
+      <div class="admin-projects__list">
+        <h2>Проекты</h2>
+        <div id="project-list"></div>
+        <button class="btn" id="add-project-btn" type="button">+ Добавить проект</button>
+      </div>
+      <div class="admin-projects__form" id="project-form-wrap" hidden>
+        <form id="project-form" class="admin-form"></form>
+      </div>
+    </section>
+
+    <div class="admin-save-bar">
+      <button class="btn btn--primary" id="save-btn" type="button">Сохранить в папку</button>
+      <span id="save-status" class="admin-save-status"></span>
+    </div>
+
+  </div>
+
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

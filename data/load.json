@@ -1,12 +1,26 @@
 {
   "employees": [
-    { "date": "2026-08-18T09:00:00", "value": 88 },
-    { "date": "2026-08-19T09:00:00", "value": 92 },
-    { "date": "2026-08-20T09:00:00", "value": 95 }
+    { "week": 25, "value": 78 },
+    { "week": 26, "value": 82 },
+    { "week": 27, "value": 80 },
+    { "week": 28, "value": 85 },
+    { "week": 29, "value": 88 },
+    { "week": 30, "value": 84 },
+    { "week": 31, "value": 90 },
+    { "week": 32, "value": 93 },
+    { "week": 33, "value": 91 },
+    { "week": 34, "value": 95 }
   ],
   "compute": [
-    { "date": "2026-08-18T09:00:00", "value": 80 },
-    { "date": "2026-08-19T09:00:00", "value": 83 },
-    { "date": "2026-08-20T09:00:00", "value": 87 }
+    { "week": 25, "value": 62 },
+    { "week": 26, "value": 65 },
+    { "week": 27, "value": 70 },
+    { "week": 28, "value": 68 },
+    { "week": 29, "value": 74 },
+    { "week": 30, "value": 79 },
+    { "week": 31, "value": 76 },
+    { "week": 32, "value": 82 },
+    { "week": 33, "value": 85 },
+    { "week": 34, "value": 87 }
   ]
 }

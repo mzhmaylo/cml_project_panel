@@ -2,33 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Проект — Панель проектов</title>
-<link rel="stylesheet" href="css/styles.css">
+<title>Переход…</title>
+<script>
+  var id = new URLSearchParams(location.search).get("id");
+  location.replace("index.html" + (id ? "?id=" + encodeURIComponent(id) : ""));
+</script>
 </head>
-<body>
-<header class="header">
-  <div class="header__left">
-    <img class="header__logo" id="org-logo" src="" alt="" hidden>
-    <span class="header__org-name" id="org-name"></span>
-  </div>
-  <div class="header__right">
-    <div class="header__indicators" id="indicators"></div>
-    <div class="header__clock" id="clock"></div>
-  </div>
-</header>
-
-<nav class="breadcrumbs">
-  <a class="breadcrumbs__item" href="index.html">🏠 Главная</a>
-  <span class="breadcrumbs__sep">/</span>
-  <span class="breadcrumbs__item breadcrumbs__item--current" id="breadcrumb-project"></span>
-</nav>
-
-<main class="main main--project" id="project-root">
-  <p class="empty-state" id="not-found" hidden>Проект не найден. <a href="index.html">Вернуться на главную</a></p>
-</main>
-
-<script src="js/common.js"></script>
-<script src="js/project.js"></script>
-</body>
+<body></body>
 </html>

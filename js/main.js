@@ -1,4 +1,4 @@
-// Главная страница: сетка карточек проектов.
+// Главная страница: сетка карточек проектов + модалка с деталями проекта поверх неё.
 
 function metaField(iconLabel, label, value) {
   if (value == null || value === "") return "";
@@ -6,19 +6,6 @@ function metaField(iconLabel, label, value) {
     '<div class="meta-field">' +
       '<span class="meta-field__label">' + iconLabel + " " + escapeHtml(label) + "</span>" +
       '<span class="meta-field__value">' + escapeHtml(value) + "</span>" +
-    "</div>"
-  );
-}
-
-function renderProgress(progress) {
-  if (progress == null) return "";
-  const done = progress >= 100;
-  return (
-    '<div class="progress ' + (done ? "progress--done" : "") + '">' +
-      '<span class="progress__bar"><span class="progress__fill" style="width:' + Math.max(0, Math.min(100, progress)) + '%"></span></span>' +
-      (done
-        ? '<span class="progress__check">✓</span>'
-        : '<span class="progress__value">' + escapeHtml(progress) + "%</span>") +
     "</div>"
   );
 }
@@ -38,7 +25,8 @@ function renderEntityRow(entity) {
 function renderCard(project) {
   const card = document.createElement("a");
   card.className = "card";
-  card.href = "project.html?id=" + encodeURIComponent(project.id);
+  card.href = "?id=" + encodeURIComponent(project.id);
+  card.dataset.projectId = project.id;
 
   const imageBlock = project.coverImage
     ? (
@@ -59,7 +47,7 @@ function renderCard(project) {
   card.innerHTML =
     imageBlock +
     '<div class="card__body">' +
-      renderProgress(project.progress) +
+      renderProgressBar(project.progress) +
       '<div class="card__meta">' +
         metaField("📅", "Начало:", formatDate(project.dateStart)) +
         metaField("📅", "Окончание:", formatDate(project.dateEnd)) +
@@ -70,23 +58,88 @@ function renderCard(project) {
       deptRow +
     "</div>";
 
+  card.addEventListener("click", (e) => {
+    e.preventDefault();
+    openProjectModal(project.id);
+  });
+
   return card;
+}
+
+let projectsCache = [];
+
+function openProjectModal(id, { push = true } = {}) {
+  const project = projectsCache.find((p) => String(p.id) === String(id));
+  const modal = document.getElementById("project-modal");
+  const root = document.getElementById("project-view-root");
+  if (!modal || !root) return;
+
+  root.innerHTML = project
+    ? buildProjectViewHTML(project)
+    : '<p class="empty-state">Проект не найден.</p>';
+
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  modal.scrollTop = 0;
+
+  if (push) history.pushState({ projectId: id }, "", "?id=" + encodeURIComponent(id));
+}
+
+function closeProjectModal() {
+  const modal = document.getElementById("project-modal");
+  if (!modal || modal.hidden) return;
+  history.back();
+}
+
+function forceCloseProjectModal() {
+  const modal = document.getElementById("project-modal");
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+function initModalRouting() {
+  const modal = document.getElementById("project-modal");
+  const closeBtn = document.getElementById("modal-close");
+  if (!modal) return;
+
+  closeBtn?.addEventListener("click", closeProjectModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeProjectModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeProjectModal();
+  });
+
+  window.addEventListener("popstate", () => {
+    const id = new URLSearchParams(location.search).get("id");
+    if (id) openProjectModal(id, { push: false });
+    else forceCloseProjectModal();
+  });
+
+  const initialId = new URLSearchParams(location.search).get("id");
+  if (initialId) {
+    history.replaceState({}, "", location.pathname);
+    openProjectModal(initialId, { push: true });
+  }
 }
 
 async function initMain() {
   await initHeader();
+  initLightbox();
 
   const projects = (await loadJSON("data/projects.json")) || [];
+  projectsCache = projects;
+
   const grid = document.getElementById("cards-grid");
   const emptyState = document.getElementById("empty-state");
 
   if (!projects.length) {
     emptyState.hidden = false;
-    return;
+  } else {
+    const sorted = [...projects].sort((a, b) => (a.id ?? 0) - (b.id ?? 0));
+    sorted.forEach((project) => grid.appendChild(renderCard(project)));
   }
 
-  const sorted = [...projects].sort((a, b) => (a.id ?? 0) - (b.id ?? 0));
-  sorted.forEach((project) => grid.appendChild(renderCard(project)));
+  initModalRouting();
 }
 
 initMain();

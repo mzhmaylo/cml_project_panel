@@ -1,9 +1,4 @@
-// Страница проекта: детальная карточка со сведениями, галереей, задачами и сотрудниками.
-
-function getProjectId() {
-  const params = new URLSearchParams(window.location.search);
-  return params.get("id");
-}
+// Строит HTML детальной карточки проекта. Используется модалкой на главной странице.
 
 function metaBlock(iconLabel, label, value) {
   if (value == null || value === "") return "";
@@ -11,6 +6,18 @@ function metaBlock(iconLabel, label, value) {
     '<div class="meta-field">' +
       '<span class="meta-field__label">' + iconLabel + " " + escapeHtml(label) + "</span>" +
       '<span class="meta-field__value">' + escapeHtml(value) + "</span>" +
+    "</div>"
+  );
+}
+
+function renderCustomerBlock(entity) {
+  if (!entity || !entity.name) return "";
+  const logo = entity.logo
+    ? '<img class="customer-block__logo" src="' + escapeHtml(entity.logo) + '" alt="">'
+    : "";
+  return (
+    '<div class="customer-block">' + logo +
+      '<span class="customer-block__name">' + escapeHtml(entity.name) + "</span>" +
     "</div>"
   );
 }
@@ -34,24 +41,12 @@ function renderProjectHeader(project) {
     )
     : "";
 
-  const progress = project.progress != null
-    ? (
-      '<div class="project-header__progress">' +
-        '<div class="progress ' + (project.progress >= 100 ? "progress--done" : "") + '">' +
-          '<span class="progress__bar"><span class="progress__fill" style="width:' + Math.max(0, Math.min(100, project.progress)) + '%"></span></span>' +
-          (project.progress >= 100
-            ? '<span class="progress__check">✓</span>'
-            : '<span class="progress__value">' + escapeHtml(project.progress) + "%</span>") +
-        "</div>" +
-      "</div>"
-    )
-    : "";
+  const progressHtml = renderProgressBar(project.progress);
+  const progress = progressHtml ? '<div class="project-header__progress">' + progressHtml + "</div>" : "";
 
   const cover = project.coverImage
     ? '<img class="project-header__cover" src="' + escapeHtml(project.coverImage) + '" alt="">'
     : "";
-
-  const customer = renderEntityBlock(project.customer);
 
   return (
     '<div class="project-header">' +
@@ -67,19 +62,7 @@ function renderProjectHeader(project) {
         "</div>" +
         progress +
       "</div>" +
-      '<div class="project-header__side">' + cover + customer + "</div>" +
-    "</div>"
-  );
-}
-
-function renderEntityBlock(entity) {
-  if (!entity || !entity.name) return "";
-  const logo = entity.logo
-    ? '<img class="entity-row__logo" src="' + escapeHtml(entity.logo) + '" alt="">'
-    : "";
-  return (
-    '<div class="entity-row">' + logo +
-      '<span class="entity-row__text">' + escapeHtml(entity.name) + "</span>" +
+      '<div class="project-header__side">' + cover + renderCustomerBlock(project.customer) + "</div>" +
     "</div>"
   );
 }
@@ -87,7 +70,11 @@ function renderEntityBlock(entity) {
 function renderImagesSection(images) {
   if (!images || !images.length) return "";
   const items = images
-    .map((src) => '<img class="gallery__img" src="' + escapeHtml(src) + '" alt="">')
+    .map((src) =>
+      '<button class="gallery__img-btn" type="button" data-src="' + escapeHtml(src) + '">' +
+        '<img class="gallery__img" src="' + escapeHtml(src) + '" alt="">' +
+      "</button>"
+    )
     .join("");
   return (
     '<details class="section" open>' +
@@ -111,7 +98,7 @@ function renderTasksSection(tasks) {
     '<details class="section" open>' +
       "<summary>Задачи проекта</summary>" +
       '<div class="section__body"><table class="data-table">' +
-        "<thead><tr><th>Статус</th><th>Наименование задачи</th></tr></thead>" +
+        '<thead><tr><th class="data-table__status-col">Статус</th><th>Наименование задачи</th></tr></thead>' +
         "<tbody>" + rows + "</tbody>" +
       "</table></div>" +
     "</details>"
@@ -121,44 +108,44 @@ function renderTasksSection(tasks) {
 function renderEmployeesSection(employees) {
   if (!employees || !employees.length) return "";
   const rows = employees
-    .map((e) => "<tr><td>" + escapeHtml(e.name) + "</td><td>" + escapeHtml(e.position || "") + "</td></tr>")
+    .map((e) =>
+      "<tr><td>" + escapeHtml(e.name) + "</td><td>" + escapeHtml(e.department || "") + "</td><td>" + escapeHtml(e.role || "") + "</td></tr>"
+    )
     .join("");
   return (
     '<details class="section" open>' +
       "<summary>Сотрудники</summary>" +
       '<div class="section__body"><table class="data-table">' +
-        "<thead><tr><th>Фамилия Имя</th><th>Должность</th></tr></thead>" +
+        "<thead><tr><th>Фамилия Имя</th><th>Отдел</th><th>Роль в проекте</th></tr></thead>" +
         "<tbody>" + rows + "</tbody>" +
       "</table></div>" +
     "</details>"
   );
 }
 
-async function initProject() {
-  await initHeader();
-
-  const id = getProjectId();
-  const projects = (await loadJSON("data/projects.json")) || [];
-  const project = projects.find((p) => String(p.id) === String(id));
-
-  const root = document.getElementById("project-root");
-  const notFound = document.getElementById("not-found");
-  const breadcrumb = document.getElementById("breadcrumb-project");
-
-  if (!project) {
-    notFound.hidden = false;
-    return;
-  }
-
-  if (breadcrumb) breadcrumb.textContent = project.name || "";
-
-  const sections = [
-    renderImagesSection(project.images),
-    renderTasksSection(project.tasks),
-    renderEmployeesSection(project.employees),
-  ].join("");
-
-  root.insertAdjacentHTML("afterbegin", renderProjectHeader(project) + sections);
+function renderFeedbackSection(feedback) {
+  if (!feedback || !feedback.text) return "";
+  const author = feedback.author
+    ? '<div class="feedback-block__author">' + escapeHtml(feedback.author) + "</div>"
+    : "";
+  return (
+    '<details class="section" open>' +
+      "<summary>Отзыв заказчика</summary>" +
+      '<div class="section__body"><div class="feedback-block">' +
+        "«" + escapeHtml(feedback.text) + "»" + author +
+      "</div></div>" +
+    "</details>"
+  );
 }
 
-initProject();
+function buildProjectViewHTML(project) {
+  return (
+    '<div class="project-view">' +
+      renderProjectHeader(project) +
+      renderImagesSection(project.images) +
+      renderTasksSection(project.tasks) +
+      renderEmployeesSection(project.employees) +
+      renderFeedbackSection(project.feedback) +
+    "</div>"
+  );
+}

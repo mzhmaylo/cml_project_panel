@@ -13,7 +13,7 @@
     <span class="header__org-name" id="org-name"></span>
   </div>
   <div class="header__right">
-    <div class="header__indicators" id="indicators"></div>
+    <div class="header__charts" id="header-charts"></div>
     <div class="header__clock" id="clock"></div>
   </div>
 </header>
@@ -27,7 +27,22 @@
   <p class="empty-state" id="empty-state" hidden>Нет данных о проектах.</p>
 </main>
 
+<footer class="site-footer">Сделано в CML, 2026 · <a class="site-footer__admin-link" href="admin.html">редактор данных</a></footer>
+
+<div class="modal-overlay" id="project-modal" hidden>
+  <div class="modal-panel">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть">✕</button>
+    <div id="project-view-root"></div>
+  </div>
+</div>
+
+<div class="lightbox-overlay" id="lightbox" hidden>
+  <button class="lightbox-overlay__close" id="lightbox-close" type="button" aria-label="Закрыть">✕</button>
+  <img class="lightbox-overlay__img" id="lightbox-img" src="" alt="">
+</div>
+
 <script src="js/common.js"></script>
+<script src="js/project-view.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
